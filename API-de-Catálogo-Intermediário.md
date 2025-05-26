@@ -70,7 +70,7 @@ Todas as requisições devem conter um cabeçalho HTTP `X-Signature` com a assin
 
 ---
 
-Exemplo:
+## Exemplo:
 
 ```json
 {
