@@ -16,7 +16,7 @@ Todas as requisições devem conter um cabeçalho HTTP `X-Signature` com a assin
 ### `POST /produtos`
 
 **Resumo:** Envia produto para processamento e publicação  
-**Descrição:** Recebe um único produto com suas variantes (identificadas por ID). Alguns campos serão enriquecidos por IA.
+**Descrição:** Recebe um único produto com seus SKUs (identificados por ID). Alguns campos serão enriquecidos por IA.
 
 #### Requisição
 
@@ -42,20 +42,20 @@ Todas as requisições devem conter um cabeçalho HTTP `X-Signature` com a assin
 | categoria  | string   | Não         | "Roupas > Camiseta"                    |                                     |
 | descricao  | string   | Não         | "Camiseta básica 100% algodão"         |                                     |
 | extra      | string   | Não         | "Produto sazonal para campanha de verão" |                      |
-| variantes  | array de `Variante` | Sim | —                                    | Lista de variantes do produto       |
+| skus       | array de `SKU` | Sim | —                                    | Lista de SKUs do produto       |
 
 ---
 
-### Variante
+### SKU
 
 | Campo         | Tipo    | Obrigatório | Exemplo                                 | Descrição |
 |---------------|---------|-------------|-----------------------------------------|-----------|
 | id            | string  | Sim         | "12345-AZ-P"                             |           |
 | nome          | string  | Não         | "Camiseta Lisa Azul - P"                 |           |
-| ean           | string | Não | "7890000000001"                         |           |
+| ean           | string | Sim | "7890000000001"                         |           |
 | imagens       | array de string (URI) | Não | ["https://cdn.empresa.com/imgs/12345-AZ1.jpg"] |           |
 | atributos     | objeto chave-valor | Não | { cor: "Azul", tamanho: "P" }           |           |
-| dimensoes     | objeto | Não | ver abaixo | Peso e medidas da variante |
+| dimensoes     | objeto | Não | ver abaixo | Peso e medidas do SKU |
 | dados_extras  | objeto chave-valor | Não | { material: "algodão", linha: "básicos verão" } |           |
 | extra         | string  | Não         | "Estoque limitado apenas para lojas físicas" | Campo opcional |
 
@@ -80,7 +80,7 @@ Todas as requisições devem conter um cabeçalho HTTP `X-Signature` com a assin
   "categoria": "Roupas > Camiseta",
   "descricao": "Camiseta básica 100% algodão",
   "extra": "Produto sazonal para campanha de verão",
-  "variantes": [
+  "skus": [
     {
       "id": "12345-AZ-P",
       "nome": "Camiseta Lisa Azul - P",
